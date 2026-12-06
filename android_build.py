@@ -157,7 +157,9 @@ def build_apk(out, abis=("arm64-v8a",), jobs=None, version="1.0"):
 
     # ---- resources + manifest -> base APK
     res = os.path.join(work, "res", "mipmap-xxxhdpi"); os.makedirs(res, exist_ok=True)
-    icon_png(os.path.join(res, "ic_launcher.png"))
+    import appicons                                                  # the game's own icon when the build has it, else the plain one
+    if not appicons.android_icon(os.path.join(out, "ipa", "icon.png"), os.path.join(res, "ic_launcher.png")):
+        icon_png(os.path.join(res, "ic_launcher.png"))
     bt = sdk["build_tools"]; aapt2 = os.path.join(bt, "aapt2" + (".exe" if IS_WIN else ""))
     flat = os.path.join(work, "flat"); shutil.rmtree(flat, ignore_errors=True); os.makedirs(flat)
     sh([aapt2, "compile", os.path.join(res, "ic_launcher.png"), "-o", flat])

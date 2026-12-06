@@ -88,3 +88,8 @@ dist-packages/
 # === APK Android (contient les donnees du jeu : jamais dans git) ===
 *.apk
 _video/
+
+# generated after a build, from the IPA's own icon (never committed)
+/FTL.exe
+/FTL.lnk
+/FTL.desktop

@@ -155,6 +155,11 @@ def st_extract(c):
         if not exe or not dat: die("Payload/*.app/FTL or ftl.dat missing from the IPA")
         for n, out in ((exe, "FTL"), (dat, "ftl.dat")):
             with z.open(n) as src, open(os.path.join(d, out), "wb") as dst: shutil.copyfileobj(src, dst)
+    try:                                                           # the game's icon, for the shortcuts and the APK (stays on this machine, in build/)
+        with zipfile.ZipFile(ipa) as z:
+            ic = next((n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/iTunesArtwork@2x")), None) or                  next((n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/iTunesArtwork")), None)
+            if ic: open(os.path.join(d, "icon.png"), "wb").write(z.read(ic))
+    except (OSError, zipfile.BadZipFile) as e: log("no icon extracted (%s)" % e)
     hb = sha256(os.path.join(d, "FTL"))
     if hb != c.cfg["source"]["binary_sha256"] and not c.args.skip_hash_check:
         die("unexpected executable SHA-256 (%s): the IPA is probably encrypted (FairPlay) or modified. A decrypted IPA is required." % hb)
@@ -363,6 +368,10 @@ def main():
     for s in stages:
         log("=== stage :", s)
         globals()["st_" + s](c)
+    try:
+        import appicons
+        appicons.prepare(c.out, ROOT, log=log)                    # shortcut + icons made from the IPA's own icon (optional)
+    except Exception as e: log("icons skipped (%s)" % e)
     log("done in %.0f s" % (time.time() - t0))
 
 

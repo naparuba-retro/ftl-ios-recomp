@@ -63,6 +63,12 @@ def run(root, font_dir, argv):
     if not cli_lang: T = i18n.pick(st0.get("launcher", "language"))
     fullscreen = fullscreen or st0.launcher_fullscreen()
     win, r = make_window(fullscreen)
+    try:                                                           # the game's own icon (made from the user's IPA after a build), if there is one
+        bmp = os.path.join(root, "build", "icon", "ftl_64.bmp")
+        if os.path.isfile(bmp):
+            ic = sdl2.SDL_LoadBMP(bmp.encode("utf-8"))
+            if ic: sdl2.SDL_SetWindowIcon(win, ic); sdl2.SDL_FreeSurface(ic)
+    except Exception: pass
     ui = U.UI(r, font_dir)
     cmd = [sys.executable, os.path.join(os.path.dirname(__file__), "fake_build.py")] + (["fail"] if demo == "fail" else []) if demo else None
     app = A.App(root, ui, T, demo=cmd, scanning=not demo)

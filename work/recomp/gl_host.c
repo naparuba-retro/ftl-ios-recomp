@@ -274,6 +274,12 @@ int host_window_init(int width, int height)
                               CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, NULL, NULL, hi, NULL);
     }
     if (!g_hwnd) return 0;
+    {   /* icone du jeu (faite depuis l'IPA de l'utilisateur apres la construction : ftl.ico a cote du jeu) ; sans le fichier, l'icone par defaut reste */
+        HANDLE big = LoadImageA(NULL, "ftl.ico", IMAGE_ICON, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_LOADFROMFILE);
+        HANDLE small_ = LoadImageA(NULL, "ftl.ico", IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_LOADFROMFILE);
+        if (big) SendMessage(g_hwnd, WM_SETICON, ICON_BIG, (LPARAM)big);
+        if (small_) SendMessage(g_hwnd, WM_SETICON, ICON_SMALL, (LPARAM)small_);
+    }
     g_dc = GetDC(g_hwnd);
     PIXELFORMATDESCRIPTOR pfd = {0};
     pfd.nSize = sizeof pfd;

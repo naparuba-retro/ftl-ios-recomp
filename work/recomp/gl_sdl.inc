@@ -179,6 +179,10 @@ int host_window_init(int width, int height)
     { const char *ws = getenv("FTL_WINSIZE"); int ww, wh; if (ws && sscanf(ws, "%dx%d", &ww, &wh) == 2 && ww > 0 && wh > 0) { width = ww; height = wh; } }   /* test : fenetre a une autre taille */
     g_win = SDL_CreateWindow("FTL (iPad, recompile)", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, width, height, fl);
     if (!g_win) { fprintf(stderr, "SDL_CreateWindow : %s\n", SDL_GetError()); return 0; }
+#ifndef __ANDROID__
+    { SDL_Surface *ic = SDL_LoadBMP("ftl_icon.bmp");     /* icone du jeu, faite depuis l'IPA de l'utilisateur apres la construction (a cote du jeu) */
+      if (ic) { SDL_SetWindowIcon(g_win, ic); SDL_FreeSurface(ic); } }
+#endif
     g_glctx = SDL_GL_CreateContext(g_win);
     if (!g_glctx) { fprintf(stderr, "SDL_GL_CreateContext : %s\n", SDL_GetError()); return 0; }
 #ifdef __ANDROID__
