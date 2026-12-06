@@ -53,7 +53,7 @@ def prepare(out, root, log=print):
         if os.path.isdir(game):
             shutil.copyfile(ico, os.path.join(game, "ftl.ico")); shutil.copyfile(bmp, os.path.join(game, "ftl_icon.bmp"))
             if sys.platform == "win32": set_exe_icon(os.path.join(game, "ftl_pc.exe"), ico, log)
-        _shortcut(root, ico, png, log)
+        if os.environ.get("RECOMPLAUNCHER") != "1": _shortcut(root, ico, png, log)   # under RecompLauncher the launcher shows the icon and starts the game: nothing extra in its folder
         log("[icon] icons made from the IPA: %s" % d)
         return d
     except Exception as e:

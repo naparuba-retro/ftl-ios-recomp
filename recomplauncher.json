@@ -92,7 +92,22 @@
     ]
   },
   "exit_codes": {
+    "2": "This is not the FTL iPad IPA this port needs (version 1.5.10, decrypted). Pick your own copy again on the game's page.",
     "3": "The game isn't built yet. Use Set Up Again on the game's page, with your FTL IPA."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "opengl": "3.0"
+      }
+    },
+    "linux": {
+      "glibc": "2.35",
+      "graphics": {
+        "opengl": "3.0"
+      }
+    }
   },
   "groups": [
     {
