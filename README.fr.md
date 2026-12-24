@@ -19,7 +19,7 @@ pour Windows et Linux (Steam Deck). Le code ARM est traduit en C (« recompilati
 ## Téléchargement (sans Python)
 Chaque release contient deux paquets avec leur propre Python ; **aucun contenu du jeu**, il faut toujours votre IPA :
 - **Windows** : `FTL-Recomp-<version>-windows-x64.zip` — décompresser, lancer `play.bat`.
-- **Steam Deck / Linux** : `FTL-Recomp-<version>-linux-x86_64.AppImage` — `chmod +x`, puis le lancer (sur le Deck : l'ajouter comme jeu non-Steam). Ou le même dossier en `FTL-Recomp-<version>-linux-x86_64.tar.gz` : le décompresser et lancer `AppRun`. Leurs données (outils, votre IPA, le jeu construit) sont dans `~/.local/share/ftl-recomp/` (`FTL_HOME` pour changer) ; le dossier du programme n'est jamais écrit.
+- **Steam Deck / Linux** : `FTL-Recomp-<version>-linux-x86_64.AppImage` — `chmod +x`, puis le lancer (sur le Deck : l'ajouter comme jeu non-Steam). Ou le même dossier en `FTL-Recomp-<version>-linux-x86_64.tar.gz` : le décompresser et lancer `AppRun`. Posez votre IPA à côté de l'AppImage : tout (outils, jeu construit, sauvegardes) va dans un dossier `FTL-data` à côté d'elle (`FTL_HOME` pour en choisir un autre).
 
 Ils sont construits par l'action GitHub **Packages** (`.github/workflows/release.yml`, `packaging/make_dist.py`) : lancement manuel, ou pousser un tag `v*` pour publier une release.
 

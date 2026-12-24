@@ -87,6 +87,8 @@ jobs:
           rc=0; unpacked/FTL-Recomp/AppRun --play --data "$RUNNER_TEMP/d2" || rc=$?; test $rc -eq 3
           echo junk > "$RUNNER_TEMP/x.ipa"; rc=0; env -u APPIMAGE unpacked/FTL-Recomp/AppRun --prepare --ipa "$RUNNER_TEMP/x.ipa" --data "$RUNNER_TEMP/d2" || rc=$?; test $rc -eq 2
           FTL_HOME="$RUNNER_TEMP/d3" unpacked/FTL-Recomp/AppRun --selftest | grep -q "TOUT OK"
+          # without FTL_HOME, the data folder is beside the AppImage
+          mkdir beside && cp out/*.AppImage beside/ && (unset FTL_HOME; APPIMAGE_EXTRACT_AND_RUN=1 ./beside/*.AppImage --play; test $? -eq 3) && test -d beside/FTL-data
       - uses: actions/upload-artifact@v4
         with: { name: linux-packages, path: "out/*", if-no-files-found: error }
 

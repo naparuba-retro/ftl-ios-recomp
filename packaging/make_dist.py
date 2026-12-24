@@ -100,11 +100,24 @@ def windows(a):
 
 APPRUN = r'''#!/bin/sh
 # Entry point of the AppImage and of the Linux tarball (same folder, packed both ways). Runs from where it is, even read-only:
-# everything the project writes (tools, your IPA, the built game, settings) goes to ONE data folder, never next to this file.
-#   RecompLauncher passes RECOMPLAUNCHER_DATA; otherwise ~/.local/share/ftl-recomp (FTL_HOME to choose another).
+# everything the project writes (tools, the built game, saves, settings) goes to ONE data folder:
+#   RecompLauncher passes RECOMPLAUNCHER_DATA; otherwise "FTL-data" NEXT TO the AppImage (or inside the unpacked tarball folder),
+#   where you can also just drop your IPA beside the AppImage. FTL_HOME chooses another folder. If the place is read-only, or a game
+#   was already built by an older release in ~/.local/share/ftl-recomp, that folder is used.
 HERE="$(dirname "$(readlink -f "$0")")"
 export PYTHONDONTWRITEBYTECODE=1
-export FTL_HOME="${FTL_HOME:-${RECOMPLAUNCHER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/ftl-recomp}}"
+BESIDE="$HERE"
+[ -n "$APPIMAGE" ] && BESIDE="$(dirname "$(readlink -f "$APPIMAGE")")"
+export FTL_BESIDE="$BESIDE"                                   # the launcher also looks for your IPA there
+if [ -z "$FTL_HOME" ]; then
+    OLD="${XDG_DATA_HOME:-$HOME/.local/share}/ftl-recomp"
+    if [ -n "$RECOMPLAUNCHER_DATA" ]; then FTL_HOME="$RECOMPLAUNCHER_DATA"
+    elif [ -d "$BESIDE/FTL-data" ]; then FTL_HOME="$BESIDE/FTL-data"
+    elif [ -f "$OLD/build/game/.built.json" ] || [ ! -w "$BESIDE" ]; then FTL_HOME="$OLD"
+    else FTL_HOME="$BESIDE/FTL-data"
+    fi
+fi
+export FTL_HOME
 mkdir -p "$FTL_HOME" || exit 1
 cd "$FTL_HOME" || exit 1
 exec "$HERE/usr/python/bin/python3" "$HERE/usr/share/ftl-recomp/play.py" "$@"

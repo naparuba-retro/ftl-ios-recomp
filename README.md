@@ -19,7 +19,7 @@ This repository builds a native executable for Windows and Linux (Steam Deck) **
 ## Download (no Python needed)
 Each release has two packages with their own Python; **no game content inside**, you still need your own IPA:
 - **Windows**: `FTL-Recomp-<version>-windows-x64.zip` — unzip, run `play.bat`.
-- **Steam Deck / Linux**: `FTL-Recomp-<version>-linux-x86_64.AppImage` — `chmod +x`, then run it (on the Deck, add it as a non-Steam game). Or the same folder as `FTL-Recomp-<version>-linux-x86_64.tar.gz`: unpack it and run `AppRun`. Their data (tools, your IPA, the built game) lives in `~/.local/share/ftl-recomp/` (`FTL_HOME` to change); the program folder itself is never written to.
+- **Steam Deck / Linux**: `FTL-Recomp-<version>-linux-x86_64.AppImage` — `chmod +x`, then run it (on the Deck, add it as a non-Steam game). Or the same folder as `FTL-Recomp-<version>-linux-x86_64.tar.gz`: unpack it and run `AppRun`. Put your IPA next to the AppImage: everything (tools, the built game, saves) goes into a `FTL-data` folder beside it (`FTL_HOME` to choose another).
 
 They are built by the **Packages** GitHub Action (`.github/workflows/release.yml`, `packaging/make_dist.py`): run it by hand, or push a tag `v*` to publish a release.
 

@@ -124,6 +124,8 @@ def usual_dirs():
     else:
         h = os.path.expanduser("~")
         dirs += [("common folder", d) for d in glob.glob(h + "/Games/*FTL*") + glob.glob(h + "/Games/*/*FTL*") + glob.glob(h + "/*FTL*")]
+    beside = os.environ.get("FTL_BESIDE")                  # the folder of the AppImage: drop your ftl.dat there
+    if beside: dirs.append(("beside the launcher", beside))
     env = os.environ.get("FTL_PC_DIR")
     if env: dirs.append(("FTL_PC_DIR", env))
     return dirs

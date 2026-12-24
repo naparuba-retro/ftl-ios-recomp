@@ -26,7 +26,7 @@ def check_ipa(path):
 
 def ipa_search_dirs(root):
     h = os.path.expanduser("~")
-    d = [os.path.join(root, "ipa"), root, os.getcwd(), h + "/Downloads", h + "/Téléchargements", h + "/Desktop", h + "/Bureau", h + "/Documents", h]
+    d = [os.environ.get("FTL_BESIDE") or root, os.path.join(root, "ipa"), root, os.getcwd(), h + "/Downloads", h + "/Téléchargements", h + "/Desktop", h + "/Bureau", h + "/Documents", h]
     if IS_WIN:
         for drive in "CDEFGH": d += [drive + ":\\", drive + ":\\Downloads", drive + ":\\Games"]
     else:
