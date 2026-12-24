@@ -43,7 +43,7 @@ jobs:
       - name: Smoke test (unzip, run the launcher self-test with the bundled Python)
         shell: bash
         run: |
-          mkdir smoke && cd smoke && unzip -q ../out/*.zip && cd FTL-Recomp-*
+          mkdir smoke && cd smoke && python -m zipfile -e ../out/*.zip . && cd FTL-Recomp-*
           ./python/python.exe -I play.py --selftest | tail -3
           ./python/python.exe -I play.py --selftest | grep -q "TOUT OK"
           test -f recomplauncher.json
